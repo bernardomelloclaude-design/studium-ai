@@ -1,0 +1,13 @@
+# No painel do Render: New > Blueprint > escolher este repositório.
+services:
+  - type: web
+    name: studium-ai
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # o Render pede o valor; nunca vai para o repositório
+      - key: DAILY_TOTAL_LIMIT
+        value: "40"
